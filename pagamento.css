@@ -1,0 +1,196 @@
+/* PAGAMENTO.CSS - PADRONIZADO */
+
+:root {
+    --primary-purple: #4a148c;
+    --secondary-purple: #a531b4;
+    --accent-purple: #e627ff;
+    --text-primary: #ffffff;
+    --text-dark: #000000;
+    --bg-input: #ffffff;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-radius-md: 5px;
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --font-main: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--primary-purple);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.form-container {
+    background-color: var(--primary-purple);
+    color: var(--text-primary);
+    width: 100%;
+    max-width: 1000px;
+    padding: 50px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 3em;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 1.2em;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 10px;
+    align-items: start;
+}
+
+.input-group label,
+.form-grid label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.input-group input,
+.form-grid input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-input);
+    color: var(--text-dark);
+    font-size: 1em;
+    outline: none;
+}
+
+.input-group input:focus,
+.form-grid input:focus {
+    box-shadow: 0 0 0 2px var(--accent-purple);
+}
+
+.payment-options {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.payment-options label {
+    font-size: 1em;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.payment-options input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--text-primary);
+    border-radius: 50%;
+    margin-right: 8px;
+    position: relative;
+    cursor: pointer;
+    transition: border var(--transition-normal);
+}
+
+.payment-options input[type="radio"]:checked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--secondary-purple);
+    transform: translate(-50%, -50%);
+}
+
+.payment-options input[type="radio"]:hover {
+    border-color: var(--accent-purple);
+}
+
+.card-flags {
+    margin-left: auto;
+}
+
+.card-flags img {
+    height: 25px;
+    vertical-align: middle;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.form-grid .half-width {
+    grid-column: span 1;
+}
+
+.confirm-button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--secondary-purple);
+    color: var(--text-primary);
+    font-size: 1.2em;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.confirm-button:hover {
+    background-color: var(--accent-purple);
+}
+
+
+@media (max-width: 768px) {
+    .form-container {
+        padding: 30px;
+        max-width: 100%;
+    }
+
+    .input-group,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-options {
+        gap: 15px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card-flags {
+        margin-left: 0;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+}

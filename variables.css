@@ -1,0 +1,95 @@
+/* ========================================
+   ONVISION - VARIÁVEIS GLOBAIS
+   Arquivo: variables.css
+   Use: <link rel="stylesheet" href="variables.css">
+   ======================================== */
+
+:root {
+    /* CORES PRINCIPAIS */
+    --primary-purple: #b300ff;
+    --primary-purple-dark: #9900e6;
+    --primary-purple-light: #c700ff;
+    --secondary-purple: #a531b4;
+    --accent-purple: #d946ef;
+    
+    /* GRADIENTES */
+    --gradient-main: linear-gradient(90deg, #510f79, #54038b);
+    --gradient-purple: linear-gradient(180deg, #b400ff, #3d007d);
+    --gradient-button: linear-gradient(180deg, #a800ff, #d000ff);
+    
+    /* FUNDOS */
+    --bg-dark: #0d001a;
+    --bg-darker: #000000;
+    --bg-card: #1e1e3f;
+    --bg-panel: #0b0b0b;
+    --bg-input: rgba(255, 255, 255, 0.1);
+    
+    /* TEXTOS */
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --text-muted: #bfbfbf;
+    --text-purple: #c94aff;
+    
+    /* BORDAS E SOMBRAS */
+    --border-radius-sm: 5px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 20px;
+    --border-radius-xl: 30px;
+    
+    --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
+    --shadow-purple: 0 10px 28px rgba(168, 0, 255, 0.18);
+    
+    /* TIPOGRAFIA */
+    --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: "Poppins", "Inter", -apple-system, sans-serif;
+    
+    --font-size-xs: 13px;
+    --font-size-sm: 15px;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 22px;
+    --font-size-2xl: 26px;
+    --font-size-3xl: 32px;
+    --font-size-4xl: 45px;
+    
+    /* ESPAÇAMENTOS */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 20px;
+    --spacing-lg: 30px;
+    --spacing-xl: 40px;
+    
+    /* TRANSIÇÕES */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* RESET GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    background-color: var(--bg-dark);
+    line-height: 1.6;
+}
+
+/* UTILITÁRIOS GLOBAIS */
+.gradient-bg {
+    background: var(--gradient-main);
+}
+
+.text-purple {
+    color: var(--primary-purple);
+}
+
+.shadow-purple {
+    box-shadow: var(--shadow-purple);
+}

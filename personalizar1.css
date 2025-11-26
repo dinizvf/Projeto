@@ -1,0 +1,236 @@
+
+
+:root {
+    --primary-purple: #b300ff;
+    --primary-purple-dark: #9900e6;
+    --accent-purple: #c400ff;
+    --gradient-purple: linear-gradient(to bottom right, #b400ff, #3d007d);
+    --bg-dark: #000000;
+    --bg-panel: #0b0b0b;
+    --bg-input: #1b1b1b;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --border-color: #444444;
+    --btn-secondary: #444444;
+    --switch-active: #8a2be2;
+    --border-radius-md: 6px;
+    --border-radius-lg: 20px;
+    --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-dark);
+    font-family: var(--font-main);
+}
+
+.screen {
+    width: 100%;
+    height: 100vh;
+    background: var(--gradient-purple);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel {
+    width: 750px;
+    max-width: 90%;
+    background: var(--bg-panel);
+    padding: 35px;
+    border-radius: var(--border-radius-lg);
+    color: var(--text-primary);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.divider {
+    height: 2px;
+    background: #333;
+    margin: 18px 0;
+}
+
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.name-input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    width: 75%;
+    font-size: 18px;
+    color: var(--text-primary);
+    border-radius: var(--border-radius-md);
+    outline: none;
+}
+
+.name-input:focus {
+    border-color: var(--primary-purple);
+}
+
+.label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.select-box {
+    width: 140px;
+    padding: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: 16px;
+}
+
+.infantil-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+/* SWITCH */
+.switch {
+    width: 55px;
+    height: 28px;
+    background: #555;
+    border-radius: 30px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.switch .knob {
+    width: 22px;
+    height: 22px;
+    background: var(--text-primary);
+    border-radius: 50%;
+    transition: transform var(--transition-normal);
+}
+
+.switch.on {
+    background: var(--switch-active);
+}
+
+.switch.on .knob {
+    transform: translateX(26px);
+}
+
+/* CHECKBOXES */
+.checkbox-group {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.checkbox-group input {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-purple);
+}
+
+/* BOTÕES */
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.delete {
+    background: var(--btn-secondary);
+    color: var(--text-primary);
+}
+
+.delete:hover {
+    background: #ff4444;
+}
+
+.cancel {
+    background: var(--btn-secondary);
+    color: var(--text-primary);
+}
+
+.cancel:hover {
+    background: #666;
+}
+
+.save {
+    background: var(--accent-purple);
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+.save:hover {
+    background: var(--primary-purple);
+  
+}
+
+@media (max-width: 768px) {
+    .panel {
+        padding: 25px;
+    }
+    
+    .profile-row {
+        flex-direction: column;
+    }
+    
+    .name-input {
+        width: 100%;
+    }
+    
+    .buttons {
+        flex-direction: column;
+    }
+}

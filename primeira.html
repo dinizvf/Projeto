@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-Vindo | OnVision</title>
+    <style>
+        :root {
+            --color-background-start: #2D054B;
+            --color-background-end: #1a032d;
+            --color-text-white: #FFFFFF;
+            --color-logo-purple: #b300ff;
+            --color-button: #A767BF;
+            --color-text-light: #d1d1d1; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: url('https://i.pinimg.com/736x/1e/0f/5e/1e0f5e7a8ed4acb3fef55a487a175352.jpg') no-repeat center center/cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-text-white);
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 500px;
+            gap: 15px; 
+            background-color: rgba(0, 0, 0, 0.7); 
+            border-radius: 10px;
+
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 0;
+            color: var(--color-logo-purple); 
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            font-weight: 400;
+            color: var(--color-text-light);
+            margin-bottom: 15px; 
+        }
+
+        .call-to-action {
+            font-size: 1em;
+            font-weight: 300;
+            color: var(--color-text-white);
+            margin-top: 10px;
+        }
+        
+        .logo-image {
+            width: 100%; 
+            max-width: 250px; 
+            height: auto; 
+            margin: 0 auto 15px auto; 
+            display: block; 
+        }
+        
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 350px;
+            margin-top: 20px; 
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 30px;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--color-button);
+            color: white;
+            box-shadow: 0 4px 15px rgba(167, 103, 191, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #8e54ae;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(167, 103, 191, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--color-button);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(167, 103, 191, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>OnVision</h1>
+        
+        <p class="subtitle">Milhares de histórias esperam por você. Navegue por um universo de filmes, séries e documentários que acabaram de sair do forno ou revisite seus grandes clássicos favoritos.</p>
+
+        <img src="Imagem/download.png" alt="Logo OnVision - Olho Roxo" class="logo-image">
+
+        <p class="call-to-action">Faça login ou crie sua conta para começar a assistir agora!</p>
+
+        <div class="buttons">
+            <a href="login.html" class="btn btn-primary">Entrar</a>
+            <a href="cadastro.html" class="btn btn-secondary">Criar Conta</a>
+        </div>
+    </div>
+</body>
+</html>

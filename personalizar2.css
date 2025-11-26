@@ -1,0 +1,173 @@
+/* PERSONALIZAR2.CSS - PADRONIZADO */
+
+:root {
+    --primary-purple: #b300ff;
+    --gradient-purple: linear-gradient(90deg, #7b00ff, #b100ff);
+    --bg-dark: #111111;
+    --bg-darker: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --border-color: #555555;
+    --border-radius-lg: 30px;
+    --border-radius-xl: 35px;
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --transition-normal: 0.3s ease;
+    --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+    background: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    font-family: var(--font-main);
+    color: var(--text-primary);
+}
+
+.container-externo {
+    width: 90%;
+    max-width: 1100px;
+    padding: 20px;
+    background: var(--gradient-purple);
+    border-radius: var(--border-radius-xl);
+}
+
+.container-interno {
+    background: var(--bg-darker);
+    padding: 40px;
+    border-radius: var(--border-radius-lg);
+}
+
+/* TOPO */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.voltar {
+    font-size: 35px;
+    cursor: pointer;
+    transition: transform var(--transition-normal);
+}
+
+.voltar:hover {
+    transform: translateX(-5px);
+}
+
+.titulo h1 {
+    font-size: 26px;
+    margin: 0;
+    font-weight: 900;
+}
+
+.titulo p {
+    margin-top: 3px;
+    font-size: 15px;
+    color: var(--text-secondary);
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.perfil span {
+    font-size: 15px;
+    margin-right: 5px;
+    font-weight: 600;
+}
+
+.perfil img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-purple);
+}
+
+/* LINHA DIVISÓRIA */
+.linha {
+    margin: 20px 0;
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+}
+
+/* SEÇÕES */
+.secao-titulo {
+    font-size: 18px;
+    margin: 25px 0 15px;
+    font-weight: 600;
+}
+
+.lista {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-purple) var(--bg-darker);
+}
+
+.lista::-webkit-scrollbar {
+    height: 8px;
+}
+
+.lista::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+
+.lista::-webkit-scrollbar-thumb {
+    background: var(--primary-purple);
+    border-radius: 10px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid transparent;
+}
+
+.avatar:hover {
+    box-shadow: 0 0 20px var(--primary-purple);
+    border-color: var(--primary-purple);
+}
+
+.seta {
+    margin-left: auto;
+    font-size: 40px;
+    cursor: pointer;
+    transition: transform var(--transition-normal);
+    flex-shrink: 0;
+}
+
+.seta:hover {
+    color: var(--primary-purple);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .container-interno {
+        padding: 25px;
+    }
+    
+    .topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .titulo h1 {
+        font-size: 22px;
+    }
+    
+    .avatar {
+        width: 70px;
+        height: 70px;
+    }
+}

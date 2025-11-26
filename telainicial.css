@@ -1,0 +1,155 @@
+/* Definições de Cores Principais */
+:root {
+    --cor-fundo-principal: #2d0c5d; /* Roxo bem escuro */
+    --cor-navbar: #000000;
+    --cor-destaque-fundo: #460064; /* Roxo mais vibrante para a seção de destaque */
+    --cor-texto-claro: #FFFFFF;
+    --cor-secundaria-claro: #AAAAAA;
+    --cor-botao-principal: #8a2be2; /* Um roxo/violeta para botões */
+    --cor-botao-secundario-fundo: #333333;
+    --cor-botao-secundario-borda: #8a2be2;
+    --borda-arredondada: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif; /* Usando uma fonte simples para replicar o visual */
+}
+
+body {
+    background-color: var(--cor-fundo-principal);
+    color: var(--cor-texto-claro);
+}
+
+/* 1. Navbar/Header */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: var(--cor-navbar);
+    /* Garante que o menu e a busca fiquem alinhados verticalmente */
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--cor-botao-principal); /* Roxo do logo */
+}
+
+.menu-principal a {
+    color: var(--cor-secundaria-claro);
+    text-decoration: none;
+    margin: 0 15px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 18px;
+    transition: background-color 0.3s;
+}
+
+.menu-principal .ativo {
+    color: var(--cor-texto-claro);
+    background-color: #5d0089; /* Roxo escuro para o botão ativo */
+    font-weight: bold;
+}
+
+.usuario-busca {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+}
+
+.usuario-busca .busca {
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.usuario-busca .usuario {
+    /* Simulação da pequena imagem/ícone do usuário 'Guga' */
+    background-color: #8a2be2;
+    color: var(--cor-texto-claro);
+    padding: 5px 10px;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+/* 2. Seção de Destaque (Hero) */
+.destaque-semana {
+    background-color: var(--cor-destaque-fundo);
+    border-radius: var(--borda-arredondada);
+    padding: 60px 40px;
+    margin-top: 30px;
+    /* A imagem de fundo do destaque estaria aqui, mas não foi incluída na imagem fornecida */
+}
+
+.titulo-destaque {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.genero {
+    color: var(--cor-secundaria-claro);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.botoes-destaque button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: var(--borda-arredondada);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: opacity 0.3s;
+}
+
+.btn-assistir {
+    background-color: var(--cor-botao-principal);
+    color: var(--cor-texto-claro);
+}
+
+.btn-lista {
+    background-color: var(--cor-botao-secundario-fundo);
+    color: var(--cor-texto-claro);
+    border: 1px solid var(--cor-botao-secundario-borda);
+}
+
+
+/* 3. Lançamentos Recentes */
+.lancamentos-recentes {
+    padding: 40px 0 20px 0;
+}
+
+.lancamentos-recentes h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.galeria-filmes {
+    display: flex;
+    gap: 20px;
+    /* Oculta a barra de rolagem horizontal (opcional) */
+    overflow-x: auto;
+    padding-bottom: 10px; 
+}
+
+.filme {
+    flex-shrink: 0; /* Impede que os itens encolham */
+    width: 200px; /* Largura aproximada das capas */
+    height: 300px; /* Altura aproximada das capas */
+    border-radius: var(--borda-arredondada);
+}
+
+.filme:hover {
+    transform: scale(1.05);
+}
+
+.filme img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

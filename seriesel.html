@@ -1,0 +1,311 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação - Detalhes do Filme com Imagens e Ícones Personalizados</title>
+    <style>
+        /* Estilos Globais e Fundo */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: #1a1a1a; /* Simula um fundo escuro */
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+       
+        .modal-container {
+            position: relative;
+            width: 80%;
+            max-width: 1000px;
+            background-color: #1e1e3f;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+   
+        .header-banner {
+            position: relative;
+            height: 450px;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .header-banner img.banner-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: 1;
+            filter: brightness(60%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .movie-title-box {
+            margin-left: 20px;
+        }
+
+        .movie-title-box h1 {
+            font-size: 3em;
+            font-weight: bold;
+            line-height: 1.1;
+            margin: 0;
+           
+            color: #ffcc66;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .assistir-btn {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .assistir-btn span {
+            margin-left: 8px;
+        }
+
+       
+        .action-icons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-icons img {
+            height: 40px;
+            cursor: pointer;
+        }
+
+   
+        .action-icon-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ffffff;
+            background-color: transparent;
+            background-image: url('https://i.imgur.com/your_provided_image_url.png');
+            background-size: 200px 30px;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .action-icon-btn:hover {
+            opacity: 1;
+        }
+
+        .main-content {
+            padding: 20px 40px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .details-left {
+            flex: 2;
+        }
+
+        .details-right {
+            flex: 1;
+        }
+
+       
+        .metadata {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .metadata span {
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        .metadata .rating {
+            color: #b300ff;
+        }
+
+        .metadata .info {
+            color: #aaaaaa;
+        }
+
+        .action-icons{
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+
+        }
+
+        .sinopse-text {
+            line-height: 1.6;
+            font-size: 0.95em;
+            margin-bottom: 30px;
+        }
+
+   
+        .cast-details {
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .cast-details strong {
+            color: #aaaaaa;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 3px;
+        }
+
+        .cast-details span {
+            color: #ffffff;
+        }
+
+        .cast-list {
+            opacity: 0.8;
+        }
+
+        .cast-details a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+       
+        .side-poster {
+            position: absolute;
+            left: -180px;
+            top: 250px;
+            width: 150px;
+            height: 220px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .side-poster img.poster-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+   
+        .sidebar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 100px;
+            background-color: #0a0a0a;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar"></div>
+    <div class="modal-container">
+        <div class="header-banner">
+            <img src="atypical.webp" alt="Banner do Filme Harry Potter e o Prisioneiro de Azkaban" class="banner-image">
+
+            <div class="close-btn">×</div>
+
+            <div class="header-content">
+                <div style="flex-grow: 1;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <button class="assistir-btn">
+                            ▶ Assistir
+                        </button>
+                        <div class="action-icons">
+                            <img src="/imagens/botões.png" alt="Ações">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="details-left">
+                <div class="metadata">
+                    <span class="rating">97% Gostam</span>
+                    <span class="info">4 Temporadas</span>
+                    <span class="info">14</span>
+                    <span class="info">2017</span>
+                </div>
+                <div class="sinopse-text">
+                   Atypical acompanha a vida de Sam Gardner, um jovem de 18 anos que está no espectro autista e decide que é hora de encontrar o amor e se tornar mais independente. Enquanto ele enfrenta os desafios e descobertas da vida adulta, sua família também precisa lidar com as mudanças que isso traz. A série mistura humor, emoção e reflexões sobre aceitação, crescimento e o que realmente significa ser "normal".
+                </div>
+            </div>
+
+            <div class="details-right">
+                <div class="cast-details">
+               
+                    <span class="cast-list">Elenco Principal: Jennifer Jason Leigh (Elsa Gardner), Keir Gilchrist (Sam Gardner), Jack Grazer (Casey Gardner), Amy Okuda (Julia Sasaki), Michael Rapaport (Doug Gardner).
+                    </p></span>
+       
+                    <span> Gênero: Drama, Comédia, Coming-of-age (Amadurecimento).</span>
+
+               
+                    <span class="cast-list">Classificação: 14 anos.</span>
+            </div>
+        </div>
+
+        <div class="side-poster">
+            <img src="atypical.webp" alt="Atyphical" class="poster-image">
+        </div>
+    </div>
+</body>
+</html>
